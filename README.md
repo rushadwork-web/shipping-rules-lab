@@ -13,6 +13,12 @@ Requires Node.js 22 or newer. No dependencies or paid services.
 
     node --test shipping.test.mjs
 
+Run the standalone local API:
+
+    node server.mjs
+
+Send the example JSON below to http://127.0.0.1:8787/api/shipping-quote. This local server exposes the API; the interactive browser interface is available at the live demo link above.
+
 `shipping.mjs` exports the pure `quote(input)` function and the Fetch API handler `handleApi(request)`. Import either in your own JavaScript environment. The browser interface calls the deployed API, not a local calculation fallback.
 
 ## API
@@ -35,6 +41,6 @@ No database, credentials, authentication, customer data, payment processing or t
 
 Browser form → JSON POST → validation → pure policy engine → JSON decision trace → accessible result.
 
-`browser.js` renders output with textContent. `shipping.test.mjs` contains 14 unit/API tests. `build-worker.mjs` packages the portfolio's static pages and API into a Cloudflare-compatible Worker; `serve.mjs` adapts the built Worker to a local Node HTTP server for integration QA. The downloaded archive includes the self-contained policy module, tests and browser source, rather than private portfolio files.
+`browser.js` renders output with textContent. `shipping.test.mjs` contains 14 unit/API tests. `server.mjs` runs the standalone local API. The live portfolio embeds the same policy module in a Cloudflare-compatible Worker; three additional integration tests in the portfolio source verify that built handler, static assets and existing pages. The public repository and downloaded archive contain the self-contained policy module, standalone API server, unit/API tests and browser source.
 
 Copyright 2026 Rushad Bhagwagar. Code released under the MIT License; see LICENSE.
